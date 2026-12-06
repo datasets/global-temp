@@ -1,4 +1,5 @@
 {
+  "upkeep": {"mode": "living", "refresh": "monthly", "workflow": ".github/workflows/actions.yml"},
   "description": "Annual and monthly global mean surface temperature anomalies in degrees Celsius, from NASA GISTEMP and UK Met Office HadCRUT5, covering 1850–present. Anomalies are relative to source-specific base periods.",
   "licenses": [
     {
