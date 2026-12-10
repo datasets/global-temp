@@ -9,7 +9,7 @@ Monthly and annual global surface temperature anomalies in degrees Celsius from 
 - `GISTEMP`: NASA's Global Land-Ocean Temperature Index, relative to the 1951–1980 average. See the [NASA GISTEMP FAQ](https://data.giss.nasa.gov/gistemp/faq/).
 - `GCAG`: a legacy code retained in the CSVs for compatibility. The current updater downloads the Met Office's HadCRUT.5.1.0.0 analysis summary series, relative to 1961–1990. It does not download NOAA Climate at a Glance. See the [version-specific HadCRUT5 download documentation](https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.1.0.0/download.html).
 
-The two sources use different reference periods. Do not compare their anomaly levels as if their zero points were the same, or describe either as warming since pre-industrial times without an explicit baseline conversion. No such conversion is applied here.
+The two sources use different reference periods. Do not compare their anomaly levels as if their zero points were the same, or describe either as warming since pre-industrial times without an explicit baseline conversion. No such conversion is applied here. Each source has its own chart, labelled with its reference period.
 
 The updater rounds HadCRUT5 anomalies to four decimal places. For GISTEMP it retains monthly values from the source CSV and calculates annual values as the arithmetic mean of the twelve monthly values, rounded to four decimal places; it does not copy NASA's published annual column. All existing calculations and CSV labels are retained.
 

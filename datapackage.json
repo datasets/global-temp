@@ -1,5 +1,9 @@
 {
-  "upkeep": {"mode": "living", "refresh": "monthly", "workflow": ".github/workflows/actions.yml"},
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/actions.yml"
+  },
   "description": "Annual and monthly global mean surface temperature anomalies in degrees Celsius, from NASA GISTEMP and UK Met Office HadCRUT5, covering 1850–present. Anomalies are relative to source-specific base periods.",
   "licenses": [
     {
@@ -80,16 +84,101 @@
   "version": "0.1.0",
   "views": [
     {
-      "name": "graph",
-      "title": "Monthly mean temperature anomalies in degrees Celsius relative to a base period",
-      "specType": "simple",
-      "resourceName": "monthly",
+      "name": "gistemp-monthly",
+      "title": "NASA GISTEMP: anomaly relative to 1951–1980",
+      "resources": [
+        "monthly"
+      ],
+      "specType": "vega-lite",
       "spec": {
-        "type": "line",
-        "group": "Year",
-        "series": [
-          "Mean"
-        ]
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 250,
+        "transform": [
+          {
+            "filter": {
+              "field": "Source",
+              "equal": "GISTEMP"
+            }
+          }
+        ],
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "Year",
+            "type": "temporal",
+            "title": "Year",
+            "axis": {
+              "format": "%Y"
+            }
+          },
+          "y": {
+            "field": "Mean",
+            "type": "quantitative",
+            "title": "Temperature anomaly (°C)"
+          },
+          "tooltip": [
+            {
+              "field": "Year",
+              "type": "temporal",
+              "format": "%Y-%m"
+            },
+            {
+              "field": "Mean",
+              "type": "quantitative",
+              "format": ".2f"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "gcag-monthly",
+      "title": "HadCRUT5: anomaly relative to 1961–1990",
+      "resources": [
+        "monthly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 250,
+        "transform": [
+          {
+            "filter": {
+              "field": "Source",
+              "equal": "GCAG"
+            }
+          }
+        ],
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "Year",
+            "type": "temporal",
+            "title": "Year",
+            "axis": {
+              "format": "%Y"
+            }
+          },
+          "y": {
+            "field": "Mean",
+            "type": "quantitative",
+            "title": "Temperature anomaly (°C)"
+          },
+          "tooltip": [
+            {
+              "field": "Year",
+              "type": "temporal",
+              "format": "%Y-%m"
+            },
+            {
+              "field": "Mean",
+              "type": "quantitative",
+              "format": ".2f"
+            }
+          ]
+        }
       }
     }
   ],
