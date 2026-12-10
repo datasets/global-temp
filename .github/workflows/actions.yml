@@ -49,6 +49,8 @@ jobs:
         source venv/bin/activate  
         make data          
 
+    - uses: datasets/datapressr/.github/actions/data-gate@main
+
     - name: Push and Commit      
       env:
         CI_COMMIT_NAME: "Automated commit"

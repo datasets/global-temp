@@ -1,41 +1,22 @@
 <a className="gh-badge" href="https://datahub.io/core/global-temp"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-Data are included from the GISS Surface Temperature (GISTEMP) analysis and the global component of Climate at a Glance (GCAG). Two datasets are provided: 1) global monthly mean and 2) annual mean temperature anomalies in degrees Celsius. The GISTEMP data are available from 1880 to the present, while the GCAG data are available from 1850 to the present.
+Monthly and annual global surface temperature anomalies in degrees Celsius from NASA GISTEMP and the Met Office HadCRUT5 analysis. GISTEMP starts in 1880; HadCRUT5 starts in 1850.
 
 ## Data
 
-### Description
+`data/monthly.csv` and `data/annual.csv` contain `Source`, `Year` and `Mean`. Monthly dates use `YYYY-MM`; annual dates use `YYYY`. `Mean` is a temperature anomaly, not an absolute temperature.
 
-1. [GISTEMP Global Land-Ocean Temperature Index][gistemp]:
+- `GISTEMP`: NASA's Global Land-Ocean Temperature Index, relative to the 1951–1980 average. See the [NASA GISTEMP FAQ](https://data.giss.nasa.gov/gistemp/faq/).
+- `GCAG`: a legacy code retained in the CSVs for compatibility. The current updater downloads the Met Office's HadCRUT.5.1.0.0 analysis summary series, relative to 1961–1990. It does not download NOAA Climate at a Glance. See the [version-specific HadCRUT5 download documentation](https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.1.0.0/download.html).
 
-  > Combined Land-Surface Air and Sea-Surface Water Temperature Anomalies [i.e. deviations from the corresponding 1951-1980 means]. Global-mean monthly [...] and annual means, 1880-present, updated through most recent month.
+The two sources use different reference periods. Do not compare their anomaly levels as if their zero points were the same, or describe either as warming since pre-industrial times without an explicit baseline conversion. No such conversion is applied here.
 
-1. [Global component of Climate at a Glance (GCAG)][gcag]:
-
-  > Global temperature anomaly data come from the Global Historical Climatology Network-Monthly (GHCN-M) data set and International Comprehensive Ocean-Atmosphere Data Set (ICOADS), which have data from 1880 to the present. These two datasets are blended into a single product to produce the combined global land and ocean temperature anomalies. The available timeseries of global-scale temperature anomalies are calculated with respect to the 20th century average [...].
-
-### Citations
-
-1. *GISTEMP: NASA Goddard Institute for Space Studies (GISS) Surface Temperature Analysis, Global Land-Ocean Temperature Index.*
-1. *NOAA National Climatic Data Center (NCDC), global component of Climate at a Glance (GCAG).*
+The updater rounds HadCRUT5 anomalies to four decimal places. For GISTEMP it retains monthly values from the source CSV and calculates annual values as the arithmetic mean of the twelve monthly values, rounded to four decimal places; it does not copy NASA's published annual column. All existing calculations and CSV labels are retained.
 
 ### Sources
 
-1. 
-  * Name: GISTEMP Global Land-Ocean Temperature Index
-  * Web: https://data.giss.nasa.gov/gistemp/
-1. 
-  * Name: Global component of Climate at a Glance (GCAG)
-  * Web: https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.0.2.0/download.html
-
-### Additional Data
-
-* Upstream datasets:
-  * [GHCN-M][ghcn-m]
-  * [ERSST][ersst]
-  * [ICOADS][icoads]
-* Other:
-  * [HadCRUT5][hadcrut5]
+- [NASA GISTEMP](https://data.giss.nasa.gov/gistemp/), [source CSV](https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv).
+- [HadCRUT5, Met Office Hadley Centre and Climatic Research Unit, University of East Anglia](https://www.metoffice.gov.uk/hadobs/hadcrut5/). The updater's pinned version is HadCRUT.5.1.0.0; the project homepage may offer a newer release.
 
 ## Preparation
 
@@ -53,10 +34,10 @@ make data
 ```
 
 #### Automated Workflow
-Current script is automated using Github Workflows
+Updated monthly by `.github/workflows/actions.yml`. The shared DataPressr data gate checks the downloaded data before any refresh is committed.
 
 
-Hundredths of degrees Celsius in the GISTEMP Global Land-Ocean Temperature Index data are converted to degrees Celsius.
+The current GISTEMP source CSV supplies decimal Celsius anomalies, which the updater reads directly. The updater does not rewrite package metadata.
 
 A HadCRUT4 processing script is available but not run by default.
 
@@ -92,7 +73,7 @@ The upstream datasets do not impose any specific restrictions on using these dat
 * [ERSST](http://www.esrl.noaa.gov/psd/data/gridded/data.noaa.ersst.html)
 * [ICOADS](http://icoads.noaa.gov/data.icoads.html)
 
-[gistemp]: http://data.giss.nasa.gov/gistemp/
+[gistemp]: https://data.giss.nasa.gov/gistemp/
 [gcag]: https://www.metoffice.gov.uk/hadobs/hadcrut5/
 [hadcrut5]: https://www.metoffice.gov.uk/hadobs/hadcrut5/index.html
 [ghcn-m]: https://www.ncei.noaa.gov/data/global-historical-climatology-network-monthly/
