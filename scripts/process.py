@@ -71,23 +71,24 @@ def convert_gistemp_to_csv(gistempDict):
     dict_temp_annual = {'Source': [], 'Year': [], 'Mean': []}
     dict_temp_monthly = {'Source': [], 'Year': [], 'Mean': []}
     for elem in gistempDict:
-        if '***' in elem:
-            break
-        # Annual_parsing
-        dict_temp_annual['Source'].append(source)
-        dict_temp_annual['Year'].append(elem[0])
-        annual_mean = round_to_4(sum([float(s) for s in elem[1:13]]) / 12)
-        dict_temp_annual['Mean'].append(annual_mean)
+        # The current year's row has '***' for months not yet published: keep
+        # its published months, but give it no annual mean until it is complete.
+        partial = any('***' in s for s in elem[1:13])
+        if not partial:
+            dict_temp_annual['Source'].append(source)
+            dict_temp_annual['Year'].append(elem[0])
+            annual_mean = round_to_4(sum([float(s) for s in elem[1:13]]) / 12)
+            dict_temp_annual['Mean'].append(annual_mean)
 
         # Monthly_parsing
-        month = 1
-        for value in elem[1:13]:
-            if '***' in elem:
+        for month, value in enumerate(elem[1:13], start=1):
+            if '***' in value:
                 break
             dict_temp_monthly['Source'].append(source)
             dict_temp_monthly['Year'].append(elem[0] + '-' + str(month).zfill(2))
             dict_temp_monthly['Mean'].append(float(value))
-            month += 1
+        if partial:
+            break
 
     for csv_files, dataset in zip(['annual_gistemp.csv', 'monthly_gistemp.csv'], [dict_temp_annual, dict_temp_monthly]):
         with open(os.path.join(tmp, csv_files), "w", newline="\n") as f:
