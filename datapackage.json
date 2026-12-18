@@ -4,7 +4,7 @@
     "refresh": "monthly",
     "workflow": ".github/workflows/actions.yml"
   },
-  "description": "Annual and monthly global mean surface temperature anomalies in degrees Celsius, from NASA GISTEMP and UK Met Office HadCRUT5, covering 1850–present. Anomalies are relative to source-specific base periods.",
+  "description": "2024 was the hottest year on record, 1.5°C above the 1850–1900 average on HadCRUT5 and 1.28°C above 1951–1980 on NASA's GISTEMP; 2025 was a little cooler. Monthly and annual global mean surface temperature anomalies from both series, 1850 to the present.",
   "licenses": [
     {
       "name": "CC-BY-4.0",
@@ -85,7 +85,7 @@
   "views": [
     {
       "name": "gistemp-monthly",
-      "title": "The world is about 1.2°C warmer than in the 1880s",
+      "title": "The world was 1.4°C warmer in 2025 than in the 1880s, and 2024 was the hottest year on record",
       "description": "NASA GISTEMP monthly anomaly against the 1951–1980 average; the 2016–2025 average is 1.0°C, the 1880s' is −0.2°C.",
       "resources": [
         "monthly"
@@ -103,7 +103,10 @@
             }
           }
         ],
-        "mark": "line",
+        "mark": {
+          "type": "line",
+          "color": "#111827"
+        },
         "encoding": {
           "x": {
             "field": "Year",
@@ -135,7 +138,7 @@
     },
     {
       "name": "gcag-monthly",
-      "title": "HadCRUT5: anomaly relative to 1961–1990",
+      "title": "HadCRUT5 agrees: 2024 was 1.5°C above the 1850–1900 average",
       "resources": [
         "monthly"
       ],
@@ -152,7 +155,10 @@
             }
           }
         ],
-        "mark": "line",
+        "mark": {
+          "type": "line",
+          "color": "#111827"
+        },
         "encoding": {
           "x": {
             "field": "Year",

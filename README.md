@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/global-temp"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-Monthly and annual global surface temperature anomalies in degrees Celsius from NASA GISTEMP and the Met Office HadCRUT5 analysis. GISTEMP starts in 1880; HadCRUT5 starts in 1850.
+2024 was the hottest year on record, 1.5°C above the 1850–1900 average on HadCRUT5 and 1.28°C above 1951–1980 on NASA's GISTEMP; 2025 was a little cooler. Monthly and annual global surface temperature anomalies in degrees Celsius from NASA GISTEMP and the Met Office HadCRUT5 analysis. GISTEMP starts in 1880; HadCRUT5 starts in 1850.
 
 ## Data
 
