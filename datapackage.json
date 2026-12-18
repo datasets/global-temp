@@ -85,7 +85,8 @@
   "views": [
     {
       "name": "gistemp-monthly",
-      "title": "NASA GISTEMP: anomaly relative to 1951–1980",
+      "title": "The world is about 1.2°C warmer than in the 1880s",
+      "description": "NASA GISTEMP monthly anomaly against the 1951–1980 average; the 2016–2025 average is 1.0°C, the 1880s' is −0.2°C.",
       "resources": [
         "monthly"
       ],
