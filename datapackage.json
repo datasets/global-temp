@@ -85,8 +85,8 @@
   "views": [
     {
       "name": "gistemp-monthly",
-      "title": "The world was 1.4°C warmer in 2025 than in the 1880s, and 2024 was the hottest year on record",
-      "description": "NASA GISTEMP monthly anomaly against the 1951–1980 average; the 2016–2025 average is 1.0°C, the 1880s' is −0.2°C.",
+      "title": "The world was 1.4°C warmer in 2025 than in the 1880s, and 2024 was the hottest full year on record",
+      "description": "NASA GISTEMP monthly anomaly against the 1951–1980 average; the 2016–2025 average is 1.0°C, the 1880s' is −0.2°C. Monthly figures run to November 2026.",
       "resources": [
         "monthly"
       ],
