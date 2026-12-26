@@ -77,5 +77,5 @@ The upstream datasets do not impose any specific restrictions on using these dat
 [gcag]: https://www.metoffice.gov.uk/hadobs/hadcrut5/
 [hadcrut5]: https://www.metoffice.gov.uk/hadobs/hadcrut5/index.html
 [ghcn-m]: https://www.ncei.noaa.gov/data/global-historical-climatology-network-monthly/
-[ersst]: http://www.ncdc.noaa.gov/data-access/marineocean-data/extended-reconstructed-sea-surface-temperature-ersst-v3b
+[ersst]: https://www.ncei.noaa.gov/products/extended-reconstructed-sst
 [icoads]: http://icoads.noaa.gov/
