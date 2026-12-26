@@ -22,7 +22,7 @@
       "schema": {
         "fields": [
           {
-            "description": "Data provider identifier: GISTEMP (NASA) or legacy code GCAG (Met Office HadCRUT5 analysis, currently version 5.1.0.0; not NOAA Climate at a Glance).",
+            "description": "Data provider identifier: GISTEMP (NASA) or legacy code GCAG (Met Office HadCRUT5 analysis, version 5.2.0.0 in December 2026; not NOAA Climate at a Glance).",
             "name": "Source",
             "type": "string"
           },
@@ -48,7 +48,7 @@
       "schema": {
         "fields": [
           {
-            "description": "Data provider identifier: GISTEMP (NASA) or legacy code GCAG (Met Office HadCRUT5 analysis, currently version 5.1.0.0; not NOAA Climate at a Glance).",
+            "description": "Data provider identifier: GISTEMP (NASA) or legacy code GCAG (Met Office HadCRUT5 analysis, version 5.2.0.0 in December 2026; not NOAA Climate at a Glance).",
             "name": "Source",
             "type": "string"
           },
@@ -139,6 +139,7 @@
     {
       "name": "gcag-monthly",
       "title": "HadCRUT5 agrees: 2024 was 1.5°C above the 1850–1900 average",
+      "description": "Met Office HadCRUT5 monthly anomaly against the 1961–1990 average; the 1850–1900 average is −0.4°C and the 2024 average 1.2°C.",
       "resources": [
         "monthly"
       ],

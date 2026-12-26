@@ -1,11 +1,12 @@
 import os
+import re
 import csv
 import shutil
 import requests
 
 GISTEMP_URL = 'https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv'
-GCAG_URL_monthly = 'https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.1.0.0/analysis/diagnostics/HadCRUT.5.1.0.0.analysis.summary_series.global.monthly.csv'
-GCAG_URL_annual = 'https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.1.0.0/analysis/diagnostics/HadCRUT.5.1.0.0.analysis.summary_series.global.annual.csv'
+HADCRUT_HOME = 'https://www.metoffice.gov.uk/hadobs/hadcrut5/'
+HADCRUT_FILE = HADCRUT_HOME + 'data/{v}/analysis/diagnostics/{v}.analysis.summary_series.global.{period}.csv'
 
 data = 'data/'
 tmp = 'tmp/'
@@ -16,7 +17,7 @@ monthly_gcag = 'monthly_gcag.csv'
 annual_gcag = 'annual_gcag.csv'
 
 headers = {
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3'}
+    'User-Agent': 'datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)'}
 
 def merge_csv_sorted(data1, data2, filename):
     """
@@ -97,13 +98,26 @@ def convert_gistemp_to_csv(gistempDict):
             for row in zip(*dataset.values()):
                 w.writerow(dict(zip(dataset.keys(), row)))
 
+def current_hadcrut_version():
+    """
+        The Met Office puts each release in its own folder and stops updating the old one,
+        so read the current version from the project page instead of fixing it here.
+    """
+    page = requests.get(HADCRUT_HOME, headers=headers, timeout=60)
+    page.raise_for_status()
+    versions = set(re.findall(r'href="data/(HadCRUT\.5[.\d]*\d)/download\.html"', page.text))
+    if len(versions) != 1:
+        raise ValueError(f'Expected one current HadCRUT5 version, found {sorted(versions)}')
+    return versions.pop()
+
 def process_csv(url):
     """
         Fetches and processes the CSV data from the URL
     """
     try:
         with requests.Session() as s:
-            download = s.get(url, headers=headers)
+            download = s.get(url, headers=headers, timeout=60)
+            download.raise_for_status()
             decoded_content = download.content.decode('utf-8')
 
             cr = csv.reader(decoded_content.splitlines(), delimiter=',')
@@ -113,7 +127,7 @@ def process_csv(url):
             return my_list
     except requests.exceptions.RequestException as e:
         print(f"Error message: {e}")
-        return None
+        raise
 
 def process_gistemp():
     if not os.path.exists(tmp):
@@ -135,13 +149,19 @@ def process_gistemp():
 
     #Step 4: Fetch and process the HADCRUT data from the URL
     print('Step 4: Fetching and processing HADCRUT data...')
-    gcag_monthly = process_csv(GCAG_URL_monthly)
-    gcag_annual = process_csv(GCAG_URL_annual)
+    version = current_hadcrut_version()
+    print('Current version:', version)
+    gcag_monthly = process_csv(HADCRUT_FILE.format(v=version, period='monthly'))
+    gcag_annual = process_csv(HADCRUT_FILE.format(v=version, period='annual'))
 
     # Step 5: Extract the first 2 elements of each list and remove unnecessary headers
     print('Step 5: Extracting relevant data...')
     processed_gcag_monthly = [elem[:2] for elem in gcag_monthly if len(elem) > 2][1:]
     processed_gcag_annual = [elem[:2] for elem in gcag_annual if len(elem) > 2][1:]
+
+    # The source gives the current year a mean of the months so far: leave it out until December is in.
+    complete = {elem[0][:4] for elem in processed_gcag_monthly if elem[0].endswith('-12')}
+    processed_gcag_annual = [elem for elem in processed_gcag_annual if elem[0] in complete]
 
     # Step 6: Convert the processed data to CSV format
     print('Step 6: Converting processed data to CSV format...')

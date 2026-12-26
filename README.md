@@ -7,16 +7,16 @@
 `data/monthly.csv` and `data/annual.csv` contain `Source`, `Year` and `Mean`. Monthly dates use `YYYY-MM`; annual dates use `YYYY`. `Mean` is a temperature anomaly, not an absolute temperature.
 
 - `GISTEMP`: NASA's Global Land-Ocean Temperature Index, relative to the 1951–1980 average. See the [NASA GISTEMP FAQ](https://data.giss.nasa.gov/gistemp/faq/).
-- `GCAG`: a legacy code retained in the CSVs for compatibility. The current updater downloads the Met Office's HadCRUT.5.1.0.0 analysis summary series, relative to 1961–1990. It does not download NOAA Climate at a Glance. See the [version-specific HadCRUT5 download documentation](https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.1.0.0/download.html).
+- `GCAG`: a legacy code retained in the CSVs for compatibility. The updater downloads the analysis summary series of the Met Office's current HadCRUT5 version (HadCRUT.5.2.0.0 in December 2026), relative to 1961–1990. It does not download NOAA Climate at a Glance. See the [HadCRUT5 download documentation](https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.2.0.0/download.html).
 
 The two sources use different reference periods. Do not compare their anomaly levels as if their zero points were the same, or describe either as warming since pre-industrial times without an explicit baseline conversion. No such conversion is applied here. Each source has its own chart, labelled with its reference period.
 
-The updater rounds HadCRUT5 anomalies to four decimal places. For GISTEMP it retains monthly values from the source CSV and calculates annual values as the arithmetic mean of the twelve monthly values, rounded to four decimal places; it does not copy NASA's published annual column. All existing calculations and CSV labels are retained.
+The updater rounds HadCRUT5 anomalies to four decimal places. For GISTEMP it retains monthly values from the source CSV and calculates annual values as the arithmetic mean of the twelve monthly values, rounded to four decimal places; it does not copy NASA's published annual column. `data/annual.csv` holds complete years only: the current year is left out for both sources until December is published. All existing calculations and CSV labels are retained.
 
 ### Sources
 
 - [NASA GISTEMP](https://data.giss.nasa.gov/gistemp/), [source CSV](https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv).
-- [HadCRUT5, Met Office Hadley Centre and Climatic Research Unit, University of East Anglia](https://www.metoffice.gov.uk/hadobs/hadcrut5/). The updater's pinned version is HadCRUT.5.1.0.0; the project homepage may offer a newer release.
+- [HadCRUT5, Met Office Hadley Centre and Climatic Research Unit, University of East Anglia](https://www.metoffice.gov.uk/hadobs/hadcrut5/). The updater reads the current version from this page.
 
 ## Preparation
 
@@ -53,7 +53,7 @@ This Data Package is licensed under the [Creative Commons Attribution 4.0 Intern
 
 The HadCRUT5 data is © British Crown Copyright, Met Office, provided under the [Open Government Licence v3](http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/), which requires the following acknowledgement when the data are used:
 
-> HadCRUT.5.1.0.0 data were obtained from http://www.metoffice.gov.uk/hadobs/hadcrut5 and are © British Crown Copyright, Met Office, provided under an Open Government Licence, http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+> HadCRUT.5.2.0.0 data were obtained from http://www.metoffice.gov.uk/hadobs/hadcrut5 and are © British Crown Copyright, Met Office, provided under an Open Government Licence, http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
 
 NASA GISTEMP data is a US Government work and is in the public domain.
 
