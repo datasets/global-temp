@@ -4,7 +4,7 @@
     "refresh": "monthly",
     "workflow": ".github/workflows/actions.yml"
   },
-  "description": "2024 was the hottest year on record, 1.55°C above the 1850–1900 average on HadCRUT5 and 1.28°C above 1951–1980 on NASA's GISTEMP; 2025 was a little cooler. Monthly and annual global mean surface temperature anomalies from both series, 1850 to the present.",
+  "description": "2024 was the hottest full year on record, 1.55°C above the 1850–1900 average on HadCRUT5 and 1.28°C above 1951–1980 on NASA's GISTEMP; 2025 was a little cooler. Monthly and annual global mean surface temperature anomalies from both series, 1850 to the present.",
   "licenses": [
     {
       "name": "CC-BY-4.0",
