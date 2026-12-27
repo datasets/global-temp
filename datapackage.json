@@ -86,7 +86,7 @@
     {
       "name": "gistemp-monthly",
       "title": "The world was 1.4°C warmer in 2025 than in the 1880s, and 2024 was the hottest full year on record",
-      "description": "NASA GISTEMP monthly anomaly against the 1951–1980 average; the 2016–2025 average is 1.0°C, the 1880s' is −0.2°C. Monthly figures run to November 2026.",
+      "description": "NASA GISTEMP against the 1951–1980 average: each month in grey, the average of each full year in orange. Monthly figures run to November 2026.",
       "resources": [
         "monthly"
       ],
@@ -94,7 +94,7 @@
       "spec": {
         "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
         "width": "container",
-        "height": 250,
+        "height": 300,
         "transform": [
           {
             "filter": {
@@ -103,37 +103,160 @@
             }
           }
         ],
-        "mark": {
-          "type": "line",
-          "color": "#111827"
-        },
-        "encoding": {
-          "x": {
-            "field": "Year",
-            "type": "temporal",
-            "title": "Year",
-            "axis": {
-              "format": "%Y"
-            }
-          },
-          "y": {
-            "field": "Mean",
-            "type": "quantitative",
-            "title": "Temperature anomaly (°C)"
-          },
-          "tooltip": [
-            {
-              "field": "Year",
-              "type": "temporal",
-              "format": "%Y-%m"
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "color": "#b6bcc6",
+              "strokeWidth": 1
             },
-            {
-              "field": "Mean",
-              "type": "quantitative",
-              "format": ".2f"
+            "encoding": {
+              "x": {
+                "field": "Year",
+                "type": "temporal",
+                "title": null,
+                "axis": {
+                  "format": "%Y"
+                }
+              },
+              "y": {
+                "field": "Mean",
+                "type": "quantitative",
+                "title": "Temperature anomaly (°C)"
+              },
+              "tooltip": [
+                {
+                  "field": "Year",
+                  "type": "temporal",
+                  "format": "%Y-%m"
+                },
+                {
+                  "field": "Mean",
+                  "type": "quantitative",
+                  "format": ".2f"
+                }
+              ]
             }
-          ]
-        }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "year(toNumber(toDate(datum.Year)) + 1296000000)",
+                "as": "yr"
+              },
+              {
+                "joinaggregate": [
+                  {
+                    "op": "mean",
+                    "field": "Mean",
+                    "as": "annual"
+                  },
+                  {
+                    "op": "count",
+                    "as": "months"
+                  }
+                ],
+                "groupby": [
+                  "yr"
+                ]
+              },
+              {
+                "filter": "datum.months == 12 && month(toNumber(toDate(datum.Year)) + 1296000000) == 6"
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "line",
+                  "color": "#f58518",
+                  "strokeWidth": 2.5
+                },
+                "encoding": {
+                  "x": {
+                    "field": "Year",
+                    "type": "temporal"
+                  },
+                  "y": {
+                    "field": "annual",
+                    "type": "quantitative"
+                  },
+                  "tooltip": [
+                    {
+                      "field": "yr",
+                      "type": "quantitative",
+                      "format": "d",
+                      "title": "Year"
+                    },
+                    {
+                      "field": "annual",
+                      "type": "quantitative",
+                      "format": ".2f",
+                      "title": "Yearly average (°C)"
+                    }
+                  ]
+                }
+              },
+              {
+                "transform": [
+                  {
+                    "filter": "datum.yr == 2024"
+                  }
+                ],
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 60,
+                  "opacity": 1,
+                  "color": "#f58518"
+                },
+                "encoding": {
+                  "x": {
+                    "field": "Year",
+                    "type": "temporal"
+                  },
+                  "y": {
+                    "field": "annual",
+                    "type": "quantitative"
+                  }
+                }
+              },
+              {
+                "transform": [
+                  {
+                    "filter": "datum.yr == 2024"
+                  },
+                  {
+                    "calculate": "'2024: ' + format(datum.annual, '.2f') + '°C'",
+                    "as": "label"
+                  }
+                ],
+                "mark": {
+                  "type": "text",
+                  "align": "right",
+                  "dx": -50,
+                  "dy": -14,
+                  "fontSize": 13,
+                  "fontWeight": "bold",
+                  "color": "#b45309"
+                },
+                "encoding": {
+                  "x": {
+                    "field": "Year",
+                    "type": "temporal"
+                  },
+                  "y": {
+                    "field": "annual",
+                    "type": "quantitative"
+                  },
+                  "text": {
+                    "field": "label",
+                    "type": "nominal"
+                  }
+                }
+              }
+            ]
+          }
+        ]
       }
     },
     {
