@@ -2,6 +2,10 @@
 
 2024 was the hottest full year on record, 1.55°C above the 1850–1900 average on HadCRUT5 and 1.28°C above 1951–1980 on NASA's GISTEMP; 2025 was a little cooler. 2026 is on course to beat 2024 on NASA's figures: January to November averaged about 1.31°C. Monthly and annual global surface temperature anomalies in degrees Celsius from NASA GISTEMP and the Met Office HadCRUT5 analysis. GISTEMP starts in 1880; HadCRUT5 starts in 1850.
 
+## Stories from this data
+
+- [Arctic sea ice: the 20 lowest summers are the last 20](https://datahub.io/blog/arctic-sea-ice): Every summer since 2007 has left less sea ice in the Arctic than any summer in the satellite records before then. In 2026 it shrank to 4.60 million km², tied for 10th lowest.
+
 ## Data
 
 `data/monthly.csv` and `data/annual.csv` contain `Source`, `Year` and `Mean`. Monthly dates use `YYYY-MM`; annual dates use `YYYY`. `Mean` is a temperature anomaly, not an absolute temperature.
